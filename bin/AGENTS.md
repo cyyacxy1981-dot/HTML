@@ -59,3 +59,7 @@ No tests exist. No type stubs or pyproject.toml — the framework is used by imp
 - **HTML/CSS**: Chinese comments (`/* ========== */`), BEM-like class names, CSS custom properties avoided (plain values)
 - **JavaScript**: `var` (older demos), `const`/`let` (newer demos), ES5 function syntax in most files, `'use strict'` in `csv_viewer.html`
 - **Python**: Type hints throughout, Google-style docstrings, snake_case naming
+ 
+ ## Preferences
+
+- **Language**: Always respond in Chinese (中文). All explanations, code comments (where new), and conversation should use Chinese.
