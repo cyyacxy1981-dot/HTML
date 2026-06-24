@@ -1,9 +1,0 @@
-{
-    "java.configuration.updateBuildConfiguration": "automatic",
-    "java.compile.nullAnalysis.mode": "automatic",
-    "editor.suggest.snippetsPreventQuickSuggestions": false,
-    "editor.formatOnSave": true,
-    "files.exclude": {
-        "**/.mvn": false
-    }
-}

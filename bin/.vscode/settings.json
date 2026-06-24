@@ -1,7 +1,0 @@
-{
-    "java.project.sourcePaths": ["."],
-    "java.project.outputPath": "bin",
-    "java.debug.settings.console": "integratedTerminal",
-    "java.configuration.updateBuildConfiguration": "automatic",
-    "java.compile.nullAnalysis.mode": "automatic"
-}
