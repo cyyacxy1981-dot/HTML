@@ -7,14 +7,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 /**
- * 示例控制器 — 包含 REST API 和 Thymeleaf 模板两种模式
- */
+ * 遉ｺ萓区而蛻ｶ蝎ｨ 窶・蛹・性 REST API 蜥・Thymeleaf 讓｡譚ｿ荳､遘肴ｨ｡蠑・ */
 @Controller
 public class HelloController {
 
     /**
      * REST API: GET /api/hello?name=xxx
-     * 返回 JSON 字符串
+     * 霑泌屓 JSON 蟄礼ｬｦ荳ｲ
      */
     @GetMapping("/api/hello")
     @ResponseBody
@@ -23,8 +22,8 @@ public class HelloController {
     }
 
     /**
-     * 页面: GET /hello?name=xxx
-     * 返回 Thymeleaf 模板渲染的 HTML
+     * 鬘ｵ髱｢: GET /hello?name=xxx
+     * 霑泌屓 Thymeleaf 讓｡譚ｿ貂ｲ譟鍋噪 HTML
      */
     @GetMapping("/hello")
     public String helloPage(@RequestParam(defaultValue = "World") String name,
