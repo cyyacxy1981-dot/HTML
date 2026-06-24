@@ -1,4 +1,16 @@
-// ========== 员工管理系统 - 主逻辑 ==========
+﻿/*
+ * 従業員管理システム - メインロジック
+ * 
+ * 機能:
+ * - 6张数据表の増刪改査
+ * - 従業員多条件組合検索
+ * - 検索結果CSV導出
+ * - JWT认证管理
+ * 
+ * 依存: api.js (APIクライアント)
+ */
+
+// ========== 従業員管理システム - メインロジック ==========
 const PAGE = {
     tables: [
         { key: "dept", label: "部门管理", icon: "🏢", apiGet: "getDepts", apiGetById: "getDept", apiCreate: "createDept", apiUpdate: "updateDept", apiDelete: "deleteDept",
@@ -72,12 +84,18 @@ const PAGE = {
     searchResults: []
 };
 
+// 行からフィールド値を取得
+// @param {Object} row - データ行
+// @param {Object} field - フィールド定義オブジェクト
+// @returns {string|ƒ} 字段值，为空时返回空字符串
 function fieldValue(row, field) {
     const v = row[field.key];
     if (v === null || v === undefined) return "";
     return v;
 }
 
+// セルの表示をフォーマット
+// @returns {string} HTML文字列（タグ・色等対応）
 function formatCell(row, field) {
     let v = fieldValue(row, field);
     if (v === "") return '<span style="color:#94a3b8">-</span>';
@@ -89,6 +107,9 @@ function formatCell(row, field) {
     return v;
 }
 
+// トースト通知を表示
+// @param {string} msg - メッセージ
+// @param {string} type - 種別（success/error）
 function showToast(msg, type) {
     const el = document.createElement("div");
     el.className = "toast toast-" + type;
@@ -97,6 +118,9 @@ function showToast(msg, type) {
     setTimeout(() => el.remove(), 3000);
 }
 
+// 生年月日から年齢を計算
+// @param {string} birthDate - 生年月日 (YYYY-MM-DD)
+// @returns {number} 年齢
 function calculateAge(birthDate) {
     if (!birthDate) return "-";
     const today = new Date();
@@ -109,9 +133,13 @@ function calculateAge(birthDate) {
     return age;
 }
 
+// 等級コードを表示ラベルに変換
+// @param {string} g - 等級コード (S/A/B/C/D)
+// @returns {string} ラベル文字列
 function gradeLabel(g) {
     const map = { "S": "S级", "A": "A级", "B": "B级", "C": "C级", "D": "D级" };
     return map[g] || g || "-";
+// サイドバーナビゲーションを初期化
 }function initNavigation() {
     document.querySelectorAll(".nav-item[data-table]").forEach(el => {
         el.addEventListener("click", function() {
@@ -126,6 +154,8 @@ function gradeLabel(g) {
     });
 }
 
+// テーブルビューを切り替え
+// @param {string} key - 表名称（dept/employee/leave/score/salary/position/search）
 function switchTable(key) {
     PAGE.currentTable = key;
     document.querySelectorAll(".nav-item[data-table]").forEach(el => {
@@ -147,6 +177,7 @@ function switchTable(key) {
     }
 }
 
+// 検索ページを描画（基本+詳細検索条件、ボタン）
 function renderSearchPage() {
     const container = document.getElementById("tableContent");
     container.innerHTML = `
@@ -250,6 +281,7 @@ function renderSearchPage() {
 
 let advancedSearchOpen = false;
 
+// 詳細検索の表示/非表示を切り替え
 function toggleAdvancedSearch() {
     advancedSearchOpen = !advancedSearchOpen;
     const div = document.getElementById("advancedSearchFields");
@@ -258,6 +290,7 @@ function toggleAdvancedSearch() {
     if (btn) btn.textContent = advancedSearchOpen ? "▲ 收起更多条件" : "▼ 展开更多条件";
 }
 
+// 検索条件をクリア
 function clearSearch() {
     const ids = ["sEmpId","sEmpName","sEmpKana","sAgeFrom","sAgeTo","sSalaryFrom","sSalaryTo","sGrade","sJoinDateFrom","sJoinDateTo","sIsResigned","sDeptCd","sPositionCd"];
     ids.forEach(id => {
@@ -319,6 +352,9 @@ function exportCSV() {
 }
 
 
+// 範囲検索条件を検証
+// 年齢・給与・入社日の起止値を検証
+// @returns {Array} エラーメッセージ配列（空でエラーなし）
 function validateRanges() {
                 const errors = [];
 
@@ -343,8 +379,11 @@ function validateRanges() {
                 return errors;
             }
 
+// 検索を実行
+// 検索条件を収集・検証後APIを送信
 async function executeSearch() {
-    const rangeErrors = validateRanges();
+                // 范囲検証: 年齢・給与・入社日の起止値を確認
+            const rangeErrors = validateRanges();
     if (rangeErrors.length > 0) {
     showToast(rangeErrors.join("；"), "error");
     return;
@@ -362,7 +401,8 @@ async function executeSearch() {
     const sjdf = document.getElementById("sJoinDateFrom");
     const sjdt = document.getElementById("sJoinDateTo");
 
-    if (sid.value.trim()) criteria.empId = Number(sid.value.trim());
+                // 検索条件を収集
+            if (sid.value.trim()) criteria.empId = Number(sid.value.trim());
     if (sname.value.trim()) criteria.empName = sname.value.trim();
     if (skana.value.trim()) criteria.empKana = skana.value.trim();
     if (sageF.value.trim()) criteria.ageFrom = Number(sageF.value.trim());
@@ -380,7 +420,8 @@ async function executeSearch() {
     container.innerHTML = '<div class="empty-state"><div class="empty-icon">\u23f3</div><p>\u68C0\u7D22\u4E2D...</p></div>';
 
     try {
-        const res = await api.searchEmployees(criteria);
+                    // APIを呼び出して検索実行
+            const res = await api.searchEmployees(criteria);
         const data = res.data || [];
         PAGE.searchResults = data;
         renderSearchResults(data);
@@ -389,6 +430,8 @@ async function executeSearch() {
     }
 }
 
+// 検索結果テーブルを描画
+// @param {Array} data - 検索結果データ
 function renderSearchResults(data) {
     const container = document.getElementById("searchResultsContainer");
     if (!data || data.length === 0) {
@@ -412,7 +455,8 @@ function renderSearchResults(data) {
 
     let html = '<div class="table-container"><div class="table-toolbar"><h3>\u68C0\u7D22\u7ED3\u679C <span style="font-weight:400;font-size:13px;color:var(--text-light)">(' + data.length + ' \u6761)</span></h3><button class="btn btn-primary btn-sm" onclick="openAddModal(\'employee\')">\uff0b \u65B0\u589E\u5458\u5DE5</button></div><div style="overflow-x:auto"><table class="data-table"><thead><tr>';
 
-    fields.forEach(f => { html += '<th>' + f.label + '</th>'; });
+                // テーブルのヘッダー行を生成
+            fields.forEach(f => { html += '<th>' + f.label + '</th>'; });
     html += '<th style="text-align:right">\u64CD\u4F5C</th></tr></thead><tbody>';
 
     data.forEach(row => {
@@ -430,6 +474,7 @@ function renderSearchResults(data) {
                 html += '<td>' + (PAGE.positionMap[row.positionCd] || row.positionCd) + '</td>';
             } else if (f.key === "grade") {
                 html += '<td>' + gradeLabel(row.grade) + '</td>';
+                        // 新規モード: POST APIを呼び出す
             } else {
                 html += '<td>' + (row[f.key] ?? '-') + '</td>';
             }
@@ -439,6 +484,8 @@ function renderSearchResults(data) {
 
     html += '</tbody></table></div></div>';
     container.innerHTML = html;
+// テーブルデータをロード
+// @param {string} key - テーブル名
 }async function loadTableData(key) {
     const table = PAGE.tables.find(t => t.key === key);
     if (!table) return;
@@ -455,6 +502,9 @@ function renderSearchResults(data) {
     }
 }
 
+// データテーブルを描画
+// @param {string} key - テーブル名
+// @param {Array} data - データ
 function renderTable(key, data) {
     const table = PAGE.tables.find(t => t.key === key);
     if (!table) return;
@@ -487,12 +537,17 @@ function renderTable(key, data) {
     container.innerHTML = html;
 }
 
+// 新規追加モーダルを開く
+// @param {string} key - テーブル名
 function openAddModal(key) {
     const table = PAGE.tables.find(t => t.key === key);
     if (!table) return;
     openFormModal(key, null, '\u65b0\u589e' + table.label);
 }
 
+// 編集モーダルを開く（APIからデータ取得）
+// @param {string} key - テーブル名
+// @param {string|number} pk - 主キー値
 async function openEditModal(key, pk) {
     const table = PAGE.tables.find(t => t.key === key);
     if (!table) return;
@@ -508,6 +563,10 @@ async function openEditModal(key, pk) {
     }
 }
 
+// フォームモーダルを描画
+// @param {string} key - テーブル名
+// @param {Object|null} row - 編集時の現在行データ（null=新規）
+// @param {string} title - モーダルタイトル
 function openFormModal(key, row, title) {
     const table = PAGE.tables.find(t => t.key === key);
     if (!table) return;
@@ -523,7 +582,8 @@ function openFormModal(key, row, title) {
 
         html += '<div' + cls + '><div class="form-group"><label>' + f.label + (f.required ? ' <span style="color:var(--danger)">*</span>' : "") + '</label>';
 
-        if (isEdit && f.pk) {
+                    // 主キーフィールドは編集不可（読み取り専用）
+            if (isEdit && f.pk) {
             html += '<input type="' + (f.type === "number" ? "number" : "text") + '" name="' + f.key + '" value="' + val + '" readonly style="background:#f0f0f0;cursor:not-allowed;color:#666">';
             html += '<input type="hidden" name="' + f.key + '" value="' + val + '">';
         } else if (f.type === "select") {
@@ -553,6 +613,8 @@ function openFormModal(key, row, title) {
     document.getElementById("formModal").dataset.key = key;
     document.getElementById("formModal").dataset.isEdit = isEdit ? "1" : "0";
     modal.classList.add("active");
+// フォームを送信（新規/編集）
+// 現在のモードを自動識別し、対応するAPIを呼び出す
 }async function submitForm() {
     const modal = document.getElementById("formModal");
     const key = modal.dataset.key;
@@ -568,14 +630,17 @@ function openFormModal(key, row, title) {
         if (inp.hasAttribute("required") && !inp.value.trim()) { valid = false; }
         formData[inp.name] = inp.value.trim();
     });
-    if (!valid) { showToast("\u8bf7\u586b\u5199\u6240\u6709\u5fc5\u586b\u5b57\u6bb5", "error"); return; }
+                // 入力チェック
+            if (!valid) { showToast("\u8bf7\u586b\u5199\u6240\u6709\u5fc5\u586b\u5b57\u6bb5", "error"); return; }
 
-    table.fields.filter(f => f.type === "number").forEach(f => {
+                // 数値フィールドを数値型に変換
+            table.fields.filter(f => f.type === "number").forEach(f => {
         if (formData[f.key] !== "") formData[f.key] = Number(formData[f.key]);
     });
 
     try {
-        if (isEdit) {
+                    // 編集モード: PUT APIを呼び出す
+            if (isEdit) {
             const pkField = table.fields.find(f => f.pk);
             const pk = pkField ? formData[pkField.key] : null;
             await api[table.apiUpdate](pk, formData);
@@ -595,6 +660,9 @@ function openFormModal(key, row, title) {
     }
 }
 
+// 削除確認ダイアログを表示
+// @param {string} key - テーブル名
+// @param {string|number} pk - 削除する主キー値
 function confirmDelete(key, pk) {
     const table = PAGE.tables.find(t => t.key === key);
     if (!table) return;
@@ -610,6 +678,7 @@ function confirmDelete(key, pk) {
     document.getElementById("confirmModal").classList.add("active");
 }
 
+// 削除を実行（確認後に呼び出し）
 async function doDelete() {
     const modal = document.getElementById("confirmModal");
     const key = modal.dataset.key;
@@ -631,6 +700,8 @@ async function doDelete() {
     }
 }
 
+// モーダルを閉じる
+// @param {string} id - モーダル要素ID
 function closeModal(id) {
     document.getElementById(id).classList.remove("active");
 }
@@ -641,6 +712,8 @@ document.addEventListener("click", function(e) {
     }
 });
 
+// 参照データをロード（部署・職位マスタ）
+// 初期化時に自動呼び出される
 async function loadReferenceData() {
     try {
         const deptRes = await api.getDepts();

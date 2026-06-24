@@ -1,3 +1,7 @@
+/**
+ * 従業員管理コントローラー
+ * 従業員テーブルのCRUD及び多条件検索インタフェースを提供 (api/employees/**)
+ */
 package com.example.demo.controller;
 
 import com.example.demo.dto.ApiResponse;
@@ -18,24 +22,36 @@ public class EmployeeController {
     public EmployeeController(EmployeeService service) { this.service = service; }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<Employee>>> list() {
+    /**
+     * 全件取得
+     */
+        public ResponseEntity<ApiResponse<List<Employee>>> list() {
         return ResponseEntity.ok(ApiResponse.ok(service.findAll()));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<Employee>> get(@PathVariable Long id) {
+    /**
+     * ID指定で1件取得
+     */
+        public ResponseEntity<ApiResponse<Employee>> get(@PathVariable Long id) {
         return service.findById(id)
                 .map(d -> ResponseEntity.ok(ApiResponse.ok(d)))
                 .orElse(ResponseEntity.status(404).body(ApiResponse.error("?????")));
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Employee>> create(@RequestBody Employee entity) {
+    /**
+     * 新規作成
+     */
+        public ResponseEntity<ApiResponse<Employee>> create(@RequestBody Employee entity) {
         return ResponseEntity.ok(ApiResponse.ok("????", service.save(entity)));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<Employee>> update(@PathVariable Long id, @RequestBody Employee entity) {
+    /**
+     * 更新
+     */
+        public ResponseEntity<ApiResponse<Employee>> update(@PathVariable Long id, @RequestBody Employee entity) {
         try {
             entity.setEmpId(id);
             return ResponseEntity.ok(ApiResponse.ok("????", service.update(id, entity)));
@@ -45,7 +61,10 @@ public class EmployeeController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
+    /**
+     * 削除
+     */
+        public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
         try {
             service.deleteById(id);
             return ResponseEntity.ok(ApiResponse.ok("????", null));
@@ -55,7 +74,10 @@ public class EmployeeController {
     }
 
     @PostMapping("/search")
-    public ResponseEntity<ApiResponse<List<Employee>>> search(@RequestBody EmployeeSearchCriteria criteria) {
+    /**
+     * 多条件検索
+     */
+        public ResponseEntity<ApiResponse<List<Employee>>> search(@RequestBody EmployeeSearchCriteria criteria) {
         List<Employee> results = service.search(criteria);
         return ResponseEntity.ok(ApiResponse.ok("??????" + results.size() + "?", results));
     }

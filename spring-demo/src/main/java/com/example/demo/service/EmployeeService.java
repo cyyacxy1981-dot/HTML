@@ -1,3 +1,7 @@
+/**
+ * 従業告管理サービス
+ * BaseServiceを承纙 + 多条件検索クエリ
+ */
 package com.example.demo.service;
 
 import com.example.demo.dto.EmployeeSearchCriteria;
@@ -18,7 +22,10 @@ public class EmployeeService extends BaseService<Employee, Long> {
         this.employeeRepository = repo;
     }
 
-    public List<Employee> search(EmployeeSearchCriteria criteria) {
+    /**
+     * 条件検索
+     */
+        public List<Employee> search(EmployeeSearchCriteria criteria) {
         return employeeRepository.findAll(EmployeeSpecification.withSearchCriteria(criteria));
     }
 }

@@ -1,3 +1,6 @@
+/**
+ * 员工信息表实体 (EMPLOYEE)
+ */
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
@@ -8,46 +11,46 @@ import java.time.LocalDate;
 public class Employee {
 
     @Id
-    @Column(name = "EMP_ID", nullable = false)
+    @Column(name = "EMP_ID", nullable = false) // 社員ID
     private Long empId;
 
-    @Column(name = "EMP_NAME", length = 20, nullable = false)
+    @Column(name = "EMP_NAME", length = 20, nullable = false) // 社員名
     private String empName;
 
-    @Column(name = "EMP_KANA", length = 30, nullable = false)
+    @Column(name = "EMP_KANA", length = 30, nullable = false) // 社員名（カナ）
     private String empKana;
 
-    @Column(name = "GENDER", length = 1, nullable = false)
+    @Column(name = "GENDER", length = 1, nullable = false) // 性別
     private String gender;
 
-    @Column(name = "BIRTH_DATE", nullable = false)
+    @Column(name = "BIRTH_DATE", nullable = false) // 生年月日
     private LocalDate birthDate;
 
-    @Column(name = "JOIN_DATE", nullable = false)
+    @Column(name = "JOIN_DATE", nullable = false) // 入社日
     private LocalDate joinDate;
 
-    @Column(name = "DEPT_CD", length = 4, nullable = false)
+    @Column(name = "DEPT_CD", length = 4, nullable = false) // 部署コード
     private String deptCd;
 
-    @Column(name = "POSITION_CD", length = 3, nullable = false)
+    @Column(name = "POSITION_CD", length = 3, nullable = false) // 職位コード
     private String positionCd;
 
-    @Column(name = "EDUCATION", length = 10, nullable = false)
+    @Column(name = "EDUCATION", length = 10, nullable = false) // 学歴
     private String education;
 
-    @Column(name = "SALARY_MONTHLY", nullable = false)
+    @Column(name = "SALARY_MONTHLY", nullable = false) // 月給
     private Long salaryMonthly;
 
-    @Column(name = "GRADE", length = 1, nullable = false)
+    @Column(name = "GRADE", length = 1, nullable = false) // 等級
     private String grade;
 
-    @Column(name = "EMAIL", length = 50)
+    @Column(name = "EMAIL", length = 50) // メールアドレス
     private String email;
 
-    @Column(name = "PHONE", length = 13)
+    @Column(name = "PHONE", length = 13) // 電話番号
     private String phone;
 
-    @Column(name = "IS_RESIGNED", length = 1)
+    @Column(name = "IS_RESIGNED", length = 1) // 退職フラグ
     private String isResigned;
 
     public Employee() {}

@@ -1,3 +1,7 @@
+/**
+ * 部署管理コントローラー
+ * 部署テーブルのCRUDインタフェースを提供 (api/depts/**)
+ */
 package com.example.demo.controller;
 
 import com.example.demo.dto.ApiResponse;
@@ -17,24 +21,36 @@ public class DeptMasterController {
     public DeptMasterController(DeptMasterService service) { this.service = service; }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<DeptMaster>>> list() {
+    /**
+     * 全件取得
+     */
+        public ResponseEntity<ApiResponse<List<DeptMaster>>> list() {
         return ResponseEntity.ok(ApiResponse.ok(service.findAll()));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<DeptMaster>> get(@PathVariable String id) {
+    /**
+     * ID指定で1件取得
+     */
+        public ResponseEntity<ApiResponse<DeptMaster>> get(@PathVariable String id) {
         return service.findById(id)
                 .map(d -> ResponseEntity.ok(ApiResponse.ok(d)))
                 .orElse(ResponseEntity.status(404).body(ApiResponse.error("部门不存在")));
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<DeptMaster>> create(@RequestBody DeptMaster entity) {
+    /**
+     * 新規作成
+     */
+        public ResponseEntity<ApiResponse<DeptMaster>> create(@RequestBody DeptMaster entity) {
         return ResponseEntity.ok(ApiResponse.ok("创建成功", service.save(entity)));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<DeptMaster>> update(@PathVariable String id, @RequestBody DeptMaster entity) {
+    /**
+     * 更新
+     */
+        public ResponseEntity<ApiResponse<DeptMaster>> update(@PathVariable String id, @RequestBody DeptMaster entity) {
         try {
             entity.setDeptCd(id);
             return ResponseEntity.ok(ApiResponse.ok("更新成功", service.update(id, entity)));
@@ -44,7 +60,10 @@ public class DeptMasterController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable String id) {
+    /**
+     * 削除
+     */
+        public ResponseEntity<ApiResponse<Void>> delete(@PathVariable String id) {
         try {
             service.deleteById(id);
             return ResponseEntity.ok(ApiResponse.ok("删除成功", null));

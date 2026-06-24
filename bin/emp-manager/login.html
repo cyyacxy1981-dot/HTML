@@ -29,8 +29,10 @@
         </div>
     </div>
     <script>
+        // ========== 登录页面 ==========
         const API_BASE = "http://localhost:8100";
 
+        // 登录表单提交处理
         document.getElementById("loginForm").addEventListener("submit", async function(e) {
             e.preventDefault();
             const username = document.getElementById("username").value.trim();
@@ -38,6 +40,7 @@
             const errorEl = document.getElementById("loginError");
             const btn = this.querySelector("button");
 
+            // 隐藏上次错误提示，禁用提交按钮防止重复点击
             errorEl.style.display = "none";
             btn.disabled = true;
             btn.textContent = "登录中...";
@@ -50,6 +53,7 @@
                 });
                 const data = await res.json();
                 if (data.success) {
+                    // 保存Token到localStorage，跳转主页面
                     localStorage.setItem("token", data.data.token);
                     localStorage.setItem("username", data.data.username);
                     window.location.href = "index.html";

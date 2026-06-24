@@ -1,3 +1,7 @@
+/**
+ * JWT工具类
+ * 生成和验证JWT Token，使用HMAC-SHA256签名
+ */
 package com.example.demo.util;
 
 import io.jsonwebtoken.*;

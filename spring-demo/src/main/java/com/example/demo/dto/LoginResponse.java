@@ -1,3 +1,7 @@
+/**
+ * 登录响应DTO
+ * 包含JWT Token和用户名
+ */
 package com.example.demo.dto;
 
 public class LoginResponse {

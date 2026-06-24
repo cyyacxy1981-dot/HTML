@@ -1,3 +1,6 @@
+/**
+ * 请假记录表实体 (LEAVE_RECORD)
+ */
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
@@ -8,28 +11,28 @@ import java.time.LocalDate;
 public class LeaveRecord {
 
     @Id
-    @Column(name = "LEAVE_ID", nullable = false)
+    @Column(name = "LEAVE_ID", nullable = false) // 休暇ID
     private Long leaveId;
 
-    @Column(name = "EMP_ID", nullable = false)
+    @Column(name = "EMP_ID", nullable = false) // 社員ID
     private Long empId;
 
-    @Column(name = "LEAVE_TYPE", length = 2, nullable = false)
+    @Column(name = "LEAVE_TYPE", length = 2, nullable = false) // 休暇種別
     private String leaveType;
 
-    @Column(name = "START_DATE", nullable = false)
+    @Column(name = "START_DATE", nullable = false) // 開始日
     private LocalDate startDate;
 
-    @Column(name = "END_DATE", nullable = false)
+    @Column(name = "END_DATE", nullable = false) // 終了日
     private LocalDate endDate;
 
-    @Column(name = "DAYS_COUNT", nullable = false)
+    @Column(name = "DAYS_COUNT", nullable = false) // 日数
     private Long daysCount;
 
-    @Column(name = "REASON", length = 100)
+    @Column(name = "REASON", length = 100) // 理由
     private String reason;
 
-    @Column(name = "IS_APPROVED", length = 1)
+    @Column(name = "IS_APPROVED", length = 1) // 承認フラグ
     private String isApproved;
 
     public LeaveRecord() {}

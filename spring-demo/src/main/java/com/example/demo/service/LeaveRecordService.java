@@ -1,3 +1,6 @@
+/**
+ * 请假记录服务
+ */
 package com.example.demo.service;
 
 import com.example.demo.entity.LeaveRecord;

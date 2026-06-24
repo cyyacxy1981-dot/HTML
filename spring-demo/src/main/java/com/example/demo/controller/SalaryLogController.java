@@ -1,3 +1,7 @@
+/**
+ * 薪资日志控制器
+ * 提供薪资变更记录的CRUD接口 (api/salaries/**)
+ */
 package com.example.demo.controller;
 
 import com.example.demo.dto.ApiResponse;
@@ -17,24 +21,36 @@ public class SalaryLogController {
     public SalaryLogController(SalaryLogService service) { this.service = service; }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<SalaryLog>>> list() {
+    /**
+     * 全件取得
+     */
+        public ResponseEntity<ApiResponse<List<SalaryLog>>> list() {
         return ResponseEntity.ok(ApiResponse.ok(service.findAll()));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<SalaryLog>> get(@PathVariable Long id) {
+    /**
+     * ID指定で1件取得
+     */
+        public ResponseEntity<ApiResponse<SalaryLog>> get(@PathVariable Long id) {
         return service.findById(id)
                 .map(d -> ResponseEntity.ok(ApiResponse.ok(d)))
                 .orElse(ResponseEntity.status(404).body(ApiResponse.error("薪资记录不存在")));
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<SalaryLog>> create(@RequestBody SalaryLog entity) {
+    /**
+     * 新規作成
+     */
+        public ResponseEntity<ApiResponse<SalaryLog>> create(@RequestBody SalaryLog entity) {
         return ResponseEntity.ok(ApiResponse.ok("创建成功", service.save(entity)));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<SalaryLog>> update(@PathVariable Long id, @RequestBody SalaryLog entity) {
+    /**
+     * 更新
+     */
+        public ResponseEntity<ApiResponse<SalaryLog>> update(@PathVariable Long id, @RequestBody SalaryLog entity) {
         try {
             entity.setLogId(id);
             return ResponseEntity.ok(ApiResponse.ok("更新成功", service.update(id, entity)));
@@ -44,7 +60,10 @@ public class SalaryLogController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
+    /**
+     * 削除
+     */
+        public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
         try {
             service.deleteById(id);
             return ResponseEntity.ok(ApiResponse.ok("删除成功", null));

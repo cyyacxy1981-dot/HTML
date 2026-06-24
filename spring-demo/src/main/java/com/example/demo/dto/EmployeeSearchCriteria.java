@@ -1,21 +1,25 @@
+/**
+ * 员工检索条件DTO
+ * 支持多字段组合查询
+ */
 package com.example.demo.dto;
 
 import java.time.LocalDate;
 
 public class EmployeeSearchCriteria {
-    private Long empId;
-    private String empName;
-    private String empKana;
+    private Long empId; // 社員ID
+    private String empName; // 社員名
+    private String empKana; // 社員名（カナ）
     private Integer ageFrom;
     private Integer ageTo;
     private Long salaryFrom;
     private Long salaryTo;
     private LocalDate joinDateFrom;
     private LocalDate joinDateTo;
-    private String grade;
-    private String isResigned;
-    private String deptCd;
-    private String positionCd;
+    private String grade; // 等級
+    private String isResigned; // 退職フラグ
+    private String deptCd; // 部署コード
+    private String positionCd; // 職位コード
 
     public EmployeeSearchCriteria() {}
 

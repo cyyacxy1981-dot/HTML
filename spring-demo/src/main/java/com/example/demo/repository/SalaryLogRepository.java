@@ -1,3 +1,6 @@
+/**
+ * 薪资日志数据访问接口
+ */
 package com.example.demo.repository;
 
 import com.example.demo.entity.SalaryLog;

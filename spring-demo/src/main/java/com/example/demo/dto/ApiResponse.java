@@ -1,3 +1,7 @@
+/**
+ * 通用API响应封装
+ * 包含success/message/data三个字段
+ */
 package com.example.demo.dto;
 
 public class ApiResponse<T> {

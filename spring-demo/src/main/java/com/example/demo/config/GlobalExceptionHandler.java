@@ -1,3 +1,7 @@
+/**
+ * 全般例外処理クラス
+ * 例外を統一捕捉し、標準エラー応答を戻す
+ */
 package com.example.demo.config;
 
 import com.example.demo.dto.ApiResponse;
@@ -13,7 +17,10 @@ import java.util.stream.Collectors;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ApiResponse<Void>> handleValidation(MethodArgumentNotValidException e) {
+    /**
+     * handleValidation
+     */
+        public ResponseEntity<ApiResponse<Void>> handleValidation(MethodArgumentNotValidException e) {
         String msg = e.getBindingResult().getFieldErrors().stream()
                 .map(f -> f.getField() + ": " + f.getDefaultMessage())
                 .collect(Collectors.joining("; "));
@@ -21,12 +28,18 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(RuntimeException.class)
-    public ResponseEntity<ApiResponse<Void>> handleRuntime(RuntimeException e) {
+    /**
+     * handleRuntime
+     */
+        public ResponseEntity<ApiResponse<Void>> handleRuntime(RuntimeException e) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.error(e.getMessage()));
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ApiResponse<Void>> handleOther(Exception e) {
+    /**
+     * handleOther
+     */
+        public ResponseEntity<ApiResponse<Void>> handleOther(Exception e) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(ApiResponse.error("服务器内部错误: " + e.getMessage()));
     }

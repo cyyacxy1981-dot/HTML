@@ -1,3 +1,6 @@
+/**
+ * 职位主表实体 (POSITION_MASTER)
+ */
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
@@ -7,19 +10,19 @@ import jakarta.persistence.*;
 public class PositionMaster {
 
     @Id
-    @Column(name = "POSITION_CD", length = 3, nullable = false)
+    @Column(name = "POSITION_CD", length = 3, nullable = false) // 職位コード
     private String positionCd;
 
-    @Column(name = "POSITION_NAME", length = 20, nullable = false)
+    @Column(name = "POSITION_NAME", length = 20, nullable = false) // 職位名称
     private String positionName;
 
-    @Column(name = "RANK_LEVEL", nullable = false)
+    @Column(name = "RANK_LEVEL", nullable = false) // ランクレベル
     private Long rankLevel;
 
-    @Column(name = "BASE_SALARY_MIN", nullable = false)
+    @Column(name = "BASE_SALARY_MIN", nullable = false) // 基本給与下限
     private Long baseSalaryMin;
 
-    @Column(name = "BASE_SALARY_MAX", nullable = false)
+    @Column(name = "BASE_SALARY_MAX", nullable = false) // 基本給与上限
     private Long baseSalaryMax;
 
     public PositionMaster() {}

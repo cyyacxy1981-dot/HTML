@@ -1,3 +1,7 @@
+/**
+ * JWT認証フィルタ
+ * OncePerRequestFilterを承纙し、リクエストヘッダーからJWT Tokenを取得・検証
+ */
 package com.example.demo.config;
 
 import com.example.demo.util.JwtUtil;
@@ -24,7 +28,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     }
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request,
+    /**
+     * doFilterInternal
+     */
+        protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
         String token = extractToken(request);
@@ -37,7 +44,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
-    private String extractToken(HttpServletRequest request) {
+    /**
+     * extractToken
+     */
+        private String extractToken(HttpServletRequest request) {
         String bearer = request.getHeader("Authorization");
         if (StringUtils.hasText(bearer) && bearer.startsWith("Bearer ")) {
             return bearer.substring(7);

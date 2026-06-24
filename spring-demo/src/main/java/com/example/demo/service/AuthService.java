@@ -1,3 +1,7 @@
+/**
+ * 認証サービス
+ * ユーザ名・パスワードを検証し、JWT Tokenを生成
+ */
 package com.example.demo.service;
 
 import com.example.demo.dto.LoginRequest;
@@ -17,7 +21,10 @@ public class AuthService {
         this.jwtUtil = jwtUtil;
     }
 
-    public LoginResponse login(LoginRequest request) {
+    /**
+     * ログイン
+     */
+        public LoginResponse login(LoginRequest request) {
         if (VALID_USER.equals(request.getUsername()) && VALID_PASS.equals(request.getPassword())) {
             String token = jwtUtil.generateToken(request.getUsername());
             return new LoginResponse(token, request.getUsername(), "登录成功");

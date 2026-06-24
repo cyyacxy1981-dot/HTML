@@ -1,3 +1,7 @@
+/**
+ * 登录请求DTO
+ * 包含用户名和密码
+ */
 package com.example.demo.dto;
 
 import jakarta.validation.constraints.NotBlank;

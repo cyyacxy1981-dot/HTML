@@ -1,3 +1,6 @@
+/**
+ * Spring Boot应用入口
+ */
 package com.example.demo;
 
 import org.springframework.boot.SpringApplication;

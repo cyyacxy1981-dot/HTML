@@ -1,3 +1,7 @@
+/**
+ * Spring Security設定クラス
+ * JWT認証フィルタ、CORS、CSRF、ステートレスセッション管理を設定
+ */
 package com.example.demo.config;
 
 import org.springframework.context.annotation.Bean;
@@ -26,7 +30,10 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    /**
+     * filterChain
+     */
+        public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(csrf -> csrf.disable())
@@ -41,7 +48,10 @@ public class SecurityConfig {
     }
 
     @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
+    /**
+     * corsConfigurationSource
+     */
+        public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(List.of("*"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
@@ -52,7 +62,10 @@ public class SecurityConfig {
     }
 
     @Bean
-    public PasswordEncoder passwordEncoder() {
+    /**
+     * passwordEncoder
+     */
+        public PasswordEncoder passwordEncoder() {
         // 简单密码校验用明文对比，不实际使用BCrypt
         return new PasswordEncoder() {
             @Override

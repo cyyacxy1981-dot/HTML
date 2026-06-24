@@ -1,3 +1,6 @@
+/**
+ * 月度考评表实体 (MONTHLY_SCORE)
+ */
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
@@ -7,22 +10,22 @@ import jakarta.persistence.*;
 public class MonthlyScore {
 
     @Id
-    @Column(name = "SCORE_ID", nullable = false)
+    @Column(name = "SCORE_ID", nullable = false) // 評価ID
     private Long scoreId;
 
-    @Column(name = "EMP_ID", nullable = false)
+    @Column(name = "EMP_ID", nullable = false) // 社員ID
     private Long empId;
 
-    @Column(name = "EVAL_YEAR", nullable = false)
+    @Column(name = "EVAL_YEAR", nullable = false) // 評価年度
     private Long evalYear;
 
-    @Column(name = "EVAL_MONTH", nullable = false)
+    @Column(name = "EVAL_MONTH", nullable = false) // 評価月
     private Long evalMonth;
 
-    @Column(name = "SCORE", nullable = false)
+    @Column(name = "SCORE", nullable = false) // スコア
     private Long score;
 
-    @Column(name = "EVAL_COMMENT", length = 100)
+    @Column(name = "EVAL_COMMENT", length = 100) // 評価コメント
     private String evalComment;
 
     public MonthlyScore() {}

@@ -1,3 +1,7 @@
+/**
+ * 休暇記録コントローラー
+ * 休暇記録のCRUDインタフェースを提供 (api/leaves/**)
+ */
 package com.example.demo.controller;
 
 import com.example.demo.dto.ApiResponse;
@@ -17,24 +21,36 @@ public class LeaveRecordController {
     public LeaveRecordController(LeaveRecordService service) { this.service = service; }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<LeaveRecord>>> list() {
+    /**
+     * 全件取得
+     */
+        public ResponseEntity<ApiResponse<List<LeaveRecord>>> list() {
         return ResponseEntity.ok(ApiResponse.ok(service.findAll()));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<LeaveRecord>> get(@PathVariable Long id) {
+    /**
+     * ID指定で1件取得
+     */
+        public ResponseEntity<ApiResponse<LeaveRecord>> get(@PathVariable Long id) {
         return service.findById(id)
                 .map(d -> ResponseEntity.ok(ApiResponse.ok(d)))
                 .orElse(ResponseEntity.status(404).body(ApiResponse.error("请假记录不存在")));
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<LeaveRecord>> create(@RequestBody LeaveRecord entity) {
+    /**
+     * 新規作成
+     */
+        public ResponseEntity<ApiResponse<LeaveRecord>> create(@RequestBody LeaveRecord entity) {
         return ResponseEntity.ok(ApiResponse.ok("创建成功", service.save(entity)));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<LeaveRecord>> update(@PathVariable Long id, @RequestBody LeaveRecord entity) {
+    /**
+     * 更新
+     */
+        public ResponseEntity<ApiResponse<LeaveRecord>> update(@PathVariable Long id, @RequestBody LeaveRecord entity) {
         try {
             entity.setLeaveId(id);
             return ResponseEntity.ok(ApiResponse.ok("更新成功", service.update(id, entity)));
@@ -44,7 +60,10 @@ public class LeaveRecordController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
+    /**
+     * 削除
+     */
+        public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
         try {
             service.deleteById(id);
             return ResponseEntity.ok(ApiResponse.ok("删除成功", null));

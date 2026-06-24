@@ -1,3 +1,6 @@
+/**
+ * 薪资日志服务
+ */
 package com.example.demo.service;
 
 import com.example.demo.entity.SalaryLog;

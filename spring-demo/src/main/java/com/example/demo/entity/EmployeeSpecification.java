@@ -1,3 +1,7 @@
+/**
+ * 员工检索条件构建器
+ * 使用JPA Criteria API动态构建查询条件
+ */
 package com.example.demo.entity;
 
 import com.example.demo.dto.EmployeeSearchCriteria;

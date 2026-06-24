@@ -1,3 +1,7 @@
+/**
+ * 認証コントローラー
+ * ログインインタフェースを提供 (POST /api/auth/login)
+ */
 package com.example.demo.controller;
 
 import com.example.demo.dto.ApiResponse;
@@ -19,7 +23,10 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse<LoginResponse>> login(@Valid @RequestBody LoginRequest request) {
+    /**
+     * ログイン
+     */
+        public ResponseEntity<ApiResponse<LoginResponse>> login(@Valid @RequestBody LoginRequest request) {
         try {
             LoginResponse response = authService.login(request);
             return ResponseEntity.ok(ApiResponse.ok("登录成功", response));

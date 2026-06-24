@@ -1,3 +1,7 @@
+/**
+ * 職位管理コントローラー
+ * 職位テーブルのCRUDインタフェースを提供 (api/positions/**)
+ */
 package com.example.demo.controller;
 
 import com.example.demo.dto.ApiResponse;
@@ -17,24 +21,36 @@ public class PositionMasterController {
     public PositionMasterController(PositionMasterService service) { this.service = service; }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<PositionMaster>>> list() {
+    /**
+     * 全件取得
+     */
+        public ResponseEntity<ApiResponse<List<PositionMaster>>> list() {
         return ResponseEntity.ok(ApiResponse.ok(service.findAll()));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<PositionMaster>> get(@PathVariable String id) {
+    /**
+     * ID指定で1件取得
+     */
+        public ResponseEntity<ApiResponse<PositionMaster>> get(@PathVariable String id) {
         return service.findById(id)
                 .map(d -> ResponseEntity.ok(ApiResponse.ok(d)))
                 .orElse(ResponseEntity.status(404).body(ApiResponse.error("职位不存在")));
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<PositionMaster>> create(@RequestBody PositionMaster entity) {
+    /**
+     * 新規作成
+     */
+        public ResponseEntity<ApiResponse<PositionMaster>> create(@RequestBody PositionMaster entity) {
         return ResponseEntity.ok(ApiResponse.ok("创建成功", service.save(entity)));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<PositionMaster>> update(@PathVariable String id, @RequestBody PositionMaster entity) {
+    /**
+     * 更新
+     */
+        public ResponseEntity<ApiResponse<PositionMaster>> update(@PathVariable String id, @RequestBody PositionMaster entity) {
         try {
             entity.setPositionCd(id);
             return ResponseEntity.ok(ApiResponse.ok("更新成功", service.update(id, entity)));
@@ -44,7 +60,10 @@ public class PositionMasterController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable String id) {
+    /**
+     * 削除
+     */
+        public ResponseEntity<ApiResponse<Void>> delete(@PathVariable String id) {
         try {
             service.deleteById(id);
             return ResponseEntity.ok(ApiResponse.ok("删除成功", null));
